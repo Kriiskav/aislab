@@ -1,0 +1,8 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+      <PropertyGroup>
+        <TargetFramework>net472</TargetFramework><LangVersion>7.3</LangVersion>
+
+      </PropertyGroup>
+      <ItemGroup><ProjectReference Include="../Shared/Shared.csproj"/><Reference Include="System.Configuration" /><PackageReference Include="Ninject" Version="3.3.6" /><PackageReference Include="Ninject.MVC5" Version="3.3.0" /><ProjectReference Include="../Model/Model.csproj" />
+        <ProjectReference Include="../DataAccessLayer/DataAccessLayer.csproj" /></ItemGroup>
+    </Project>
