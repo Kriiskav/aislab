@@ -1,10 +1,11 @@
-using System;
+﻿using System;
 using System.Threading;
 using System.Reflection;
 using System.Linq;
 using System.Windows.Forms;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using BusinessLogic;
+
 namespace Verification
 {
     /// <summary>Проверяет пользовательский сценарий формы без подключения к базе.</summary>
@@ -16,24 +17,39 @@ namespace Verification
         public void CartWorkflow()
         {
             Exception error = null;
-            var thread = new Thread(() => { try { RunForm(); } catch (Exception ex) { error = ex; } });
+            var thread = new Thread(() =>
+            {
+                try
+                {
+                    RunForm();
+                }
+                catch (Exception ex)
+                {
+                    error = ex;
+                }
+            });
             thread.SetApartmentState(ApartmentState.STA);
-            thread.Start(); thread.Join();
-            if (error != null) throw error;
+            thread.Start();
+            thread.Join();
+            if (error != null)
+                throw error;
         }
+
         /// <summary>Выполняет сценарий в потоке, поддерживающем Windows Forms.</summary>
         private static void RunForm()
         {
             using (var unit = new MemoryUnitOfWork())
             {
-                var shop = new ShopServices(new Logic(unit), new UserLogic(unit),
-                    new CartLogic(unit), new HistoryLogic(unit));
+                var shop = new ShopServices(new Logic(unit), new UserLogic(unit), new CartLogic(unit), new HistoryLogic(unit));
                 using (var form = new WindowsFormsView.MainForm())
                 using (var presenter = new Presenter.ShopPresenter(form, shop))
                 {
                     presenter.Start();
-                    form.ShowInTaskbar = false; form.StartPosition = FormStartPosition.Manual;
-                    form.Location = new System.Drawing.Point(-2000, -2000); form.Show(); Application.DoEvents();
+                    form.ShowInTaskbar = false;
+                    form.StartPosition = FormStartPosition.Manual;
+                    form.Location = new System.Drawing.Point(-2000, -2000);
+                    form.Show();
+                    Application.DoEvents();
                     Field<TextBox>(form, "userNameBox").Text = "Тестовый покупатель";
                     Invoke(form, "CreateUser");
                     int user = shop.Users.GetAll().Single().Id;
@@ -69,23 +85,31 @@ namespace Verification
                     if (!string.IsNullOrEmpty(preview))
                     {
                         using (var bitmap = new System.Drawing.Bitmap(form.Width, form.Height))
-                        { form.DrawToBitmap(bitmap, new System.Drawing.Rectangle(0, 0, form.Width, form.Height)); bitmap.Save(preview); }
+                        {
+                            form.DrawToBitmap(bitmap, new System.Drawing.Rectangle(0, 0, form.Width, form.Height));
+                            bitmap.Save(preview);
+                        }
                     }
                 }
             }
         }
+
         /// <summary>Находит закрытое поле элемента формы для проверки поведения.</summary>
         /// <typeparam name="T">Ожидаемый тип элемента.</typeparam>
         /// <param name="form">Проверяемая форма.</param>
         /// <param name="name">Имя поля.</param>
         /// <returns>Элемент с указанным именем.</returns>
         private static T Field<T>(Form form, string name)
-        { return (T)form.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).GetValue(form); }
+        {
+            return (T)form.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).GetValue(form);
+        }
+
         /// <summary>Запускает обработчик пользовательской команды.</summary>
         /// <param name="form">Проверяемая форма.</param>
         /// <param name="name">Имя обработчика.</param>
         private static void Invoke(Form form, string name)
-        { form.GetType().GetMethod(name, BindingFlags.Instance | BindingFlags.NonPublic).Invoke(form, new object[] { null, EventArgs.Empty }); }
+        {
+            form.GetType().GetMethod(name, BindingFlags.Instance | BindingFlags.NonPublic).Invoke(form, new object[] { null, EventArgs.Empty });
+        }
     }
 }
-

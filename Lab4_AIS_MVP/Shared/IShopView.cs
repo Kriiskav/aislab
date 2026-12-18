@@ -1,4 +1,5 @@
 ﻿using System;
+
 namespace Shared
 {
     /// <summary>Контракт пассивного представления; не зависит от бизнес-логики или базы.</summary>

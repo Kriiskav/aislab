@@ -1,4 +1,5 @@
 ﻿using System;
+
 namespace Shared
 {
     /// <summary>Данные PurchaseDto для отображения без связи с ORM.</summary>

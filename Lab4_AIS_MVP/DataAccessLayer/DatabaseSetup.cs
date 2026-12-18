@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Data.Entity;
 using System.Configuration;
+
 namespace DataAccessLayer
 {
     /// <summary>Читает подключение и создаёт только отсутствующую базу; не отключает и не удаляет базы.</summary>
@@ -16,6 +17,7 @@ namespace DataAccessLayer
                 throw new InvalidOperationException("Не задана строка MarketplaceDb в App.config.");
             return setting.ConnectionString;
         }
+
         /// <summary>Создаёт таблицы в новой базе. Существующую схему не изменяет автоматически.</summary>
         /// <param name="connectionString">Подключение к базе текущей лабораторной.</param>
         public static void Initialize(string connectionString)
@@ -26,4 +28,3 @@ namespace DataAccessLayer
         }
     }
 }
-

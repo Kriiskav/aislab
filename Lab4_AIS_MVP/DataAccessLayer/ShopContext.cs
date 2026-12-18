@@ -1,5 +1,6 @@
 ﻿using System.Data.Entity;
 using Model;
+
 namespace DataAccessLayer
 {
     /// <summary>Описывает таблицы и ограничения магазина для Entity Framework.</summary>
@@ -7,7 +8,10 @@ namespace DataAccessLayer
     {
         /// <summary>Открывает контекст по строке подключения SQL Server.</summary>
         /// <param name="connectionString">Подключение к отдельной базе данной лабораторной.</param>
-        public ShopContext(string connectionString) : base(connectionString) { }
+        public ShopContext(string connectionString) : base(connectionString)
+        {
+        }
+
         /// <summary>Таблица товаров.</summary>
         public DbSet<Product> Products { get; set; }
         /// <summary>Таблица покупателей.</summary>
@@ -16,6 +20,7 @@ namespace DataAccessLayer
         public DbSet<CartItem> CartItems { get; set; }
         /// <summary>Таблица оплаченных позиций заказа.</summary>
         public DbSet<Purchase> Purchases { get; set; }
+
         /// <summary>Устанавливает имена таблиц, точность цен и связи сущностей.</summary>
         /// <param name="builder">Построитель модели Entity Framework.</param>
         protected override void OnModelCreating(DbModelBuilder builder)

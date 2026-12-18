@@ -1,4 +1,5 @@
 ﻿using System;
+
 namespace Shared
 {
     /// <summary>Данные команды представления.</summary>

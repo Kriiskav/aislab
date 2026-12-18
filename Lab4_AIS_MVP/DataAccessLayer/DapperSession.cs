@@ -1,4 +1,5 @@
 ﻿using System.Data.SqlClient;
+
 namespace DataAccessLayer
 {
     /// <summary>Содержит общее SQL-соединение и текущую транзакцию репозиториев Dapper.</summary>
@@ -8,8 +9,12 @@ namespace DataAccessLayer
         public SqlConnection Connection { get; private set; }
         /// <summary>Общая транзакция записи или null вне Execute.</summary>
         public SqlTransaction Transaction { get; internal set; }
+
         /// <summary>Создаёт сессию на заданном соединении.</summary>
         /// <param name="connection">Соединение с базой текущей работы.</param>
-        public DapperSession(SqlConnection connection) { Connection = connection; }
+        public DapperSession(SqlConnection connection)
+        {
+            Connection = connection;
+        }
     }
 }

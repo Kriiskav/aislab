@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+
 namespace Shared
 {
     /// <summary>Снимок данных для отображения; не содержит доменные объекты и соединения.</summary>

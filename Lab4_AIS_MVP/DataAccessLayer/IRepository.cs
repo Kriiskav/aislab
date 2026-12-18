@@ -1,10 +1,12 @@
 ﻿using System.Collections.Generic;
 using Model;
+
 namespace DataAccessLayer
 {
     /// <summary>Единый контракт CRUD. Реализации работают с одной явно заданной сущностью.</summary>
     /// <typeparam name="T">Класс сущности с идентификатором.</typeparam>
-    public interface IRepository<T> where T : class, IDomainObject
+    public interface IRepository<T>
+        where T : class, IDomainObject
     {
         /// <summary>Добавляет объект. При откате транзакции изменения в базе отменяются.</summary>
         /// <param name="item">Новый объект с нулевым Id; после вставки получает ключ базы.</param>

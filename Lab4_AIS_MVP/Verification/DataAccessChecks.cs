@@ -4,6 +4,7 @@ using System.Data.SqlClient;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using BusinessLogic;
 using DataAccessLayer;
+
 namespace Verification
 {
     /// <summary>Проверяет реальную транзакцию EF и Dapper только на новой отдельной базе.</summary>
@@ -27,12 +28,12 @@ namespace Verification
             {
                 using (IUnitOfWork unit = provider == "EF" ? (IUnitOfWork)new EntityUnitOfWork(connection) : new DapperUnitOfWork(connection))
                 {
-                    var shop = new ShopServices(new Logic(unit), new UserLogic(unit),
-                        new CartLogic(unit), new HistoryLogic(unit));
+                    var shop = new ShopServices(new Logic(unit), new UserLogic(unit), new CartLogic(unit), new HistoryLogic(unit));
                     int user = shop.Users.Save(0, "Покупатель");
                     int a = shop.Products.Save(0, "Мята ' ; --", "Отвары", "Гном", 12.50m, 5);
                     int b = shop.Products.Save(0, "Ромашка", "Отвары", "Гном", 20, 1);
-                    shop.Cart.Add(user, a, 2); shop.Cart.Add(user, b, 1);
+                    shop.Cart.Add(user, a, 2);
+                    shop.Cart.Add(user, b, 1);
                     shop.Products.Save(b, "Ромашка", "Отвары", "Гном", 20, 0);
                     Assert.ThrowsException<ArgumentException>(() => shop.Cart.Checkout(user));
                     Assert.AreEqual(5, unit.Products.ReadById(a).Stock);
@@ -52,6 +53,7 @@ namespace Verification
                         Assert.AreEqual(3, other.Products.ReadById(a).Stock);
                         Assert.AreEqual(6.25m, other.Products.ReadById(a).Price);
                     }
+
                     shop.Products.Delete(a);
                     Assert.AreEqual(2, shop.History.GetAll(user).Count);
                 }
@@ -59,7 +61,8 @@ namespace Verification
             finally
             {
                 SqlConnection.ClearAllPools();
-                using (var context = new ShopContext(connection)) context.Database.Delete();
+                using (var context = new ShopContext(connection))
+                    context.Database.Delete();
             }
         }
     }

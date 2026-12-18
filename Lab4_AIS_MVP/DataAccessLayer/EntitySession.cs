@@ -5,8 +5,12 @@
     {
         /// <summary>Контекст текущего экземпляра Unit of Work.</summary>
         public ShopContext Context { get; private set; }
+
         /// <summary>Создаёт сессию на заданном контексте.</summary>
         /// <param name="context">Контекст для совместной транзакции.</param>
-        public EntitySession(ShopContext context) { Context = context; }
+        public EntitySession(ShopContext context)
+        {
+            Context = context;
+        }
     }
 }

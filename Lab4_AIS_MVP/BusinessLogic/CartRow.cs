@@ -13,7 +13,14 @@
         public int Quantity { get; set; }
         /// <summary>Текущая цена единицы; окончательная цена определяется при оформлении.</summary>
         public decimal UnitPrice { get; set; }
+
         /// <summary>Стоимость данной позиции по текущей цене.</summary>
-        public decimal Total { get { return Quantity * UnitPrice; } }
+        public decimal Total
+        {
+            get
+            {
+                return Quantity * UnitPrice;
+            }
+        }
     }
 }
